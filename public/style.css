@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+.topo {
+  background-color: #004a8f;
+  color: #ffffff;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.topo h1 {
+  font-size: 1.4rem;
+}
+
+.topo p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 540px;
+  margin: 18px auto 0;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.descricao {
+  font-size: 0.88rem;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.form-empilhado {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.btn {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background-color: #004a8f;
+  color: #ffffff;
+}
+
+.btn-destaque {
+  width: 100%;
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.btn-secundario {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-bloco {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.barra-usuario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rotulo-pequeno {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.lista-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-categoria {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-size: 0.95rem;
+}
+
+.item-categoria input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #004a8f;
+}
+
+.feedback {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.feedback.erro {
+  color: #b91c1c;
+}
+
+.cabecalho-feed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.feed-publicacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-publicacao {
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #004a8f;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: #f8fafc;
+}
+
+.meta-publicacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.badge-categoria {
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.data-publicacao {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.texto-publicacao {
+  font-size: 0.95rem;
+  color: #1e293b;
+  white-space: pre-wrap;
+}
+
+.vazio {
+  font-size: 0.9rem;
+  color: #64748b;
+  text-align: center;
+  padding: 16px 8px;
+}

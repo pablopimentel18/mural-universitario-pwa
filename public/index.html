@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#004a8f" />
+  <title>Mural Universitário UFSC</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Mural UFSC</h1>
+    <p>Avisos e oportunidades da universidade</p>
+  </header>
+
+  <main class="container">
+    <!-- Tela 1: Identificação simples do estudante -->
+    <section id="secao-identificacao" class="card">
+      <h2>Identificação do Estudante</h2>
+      <p class="descricao">
+        Informe seu identificador (nome ou matrícula) para acessar suas categorias e avisos.
+      </p>
+      <form id="form-identificacao" class="form-empilhado">
+        <input
+          type="text"
+          id="input-identificador"
+          placeholder="Ex: pablo ou 20231045"
+          required
+          autocomplete="username"
+        />
+        <button type="submit" class="btn btn-primario">Acessar Mural</button>
+      </form>
+    </section>
+
+    <!-- Tela 2: Preferências + Publicações (exibida após identificação) -->
+    <div id="area-estudante" class="oculto">
+      <!-- Barra do usuário logado -->
+      <section class="card barra-usuario">
+        <div>
+          <span class="rotulo-pequeno">Identificado como</span>
+          <strong id="nome-estudante"></strong>
+        </div>
+        <button type="button" id="btn-sair" class="btn btn-secundario">Trocar</button>
+      </section>
+
+      <!-- Ativação das Push Notifications -->
+      <section class="card bloco-push">
+        <div class="push-header">
+          <div>
+            <h2>Notificações Push</h2>
+            <p id="status-push" class="descricao">
+              Ative para receber alertas no celular quando houver novos anúncios.
+            </p>
+          </div>
+        </div>
+        <button type="button" id="btn-ativar-push" class="btn btn-destaque">
+          Ativar Notificações
+        </button>
+      </section>
+
+      <!-- Categorias de interesse -->
+      <section class="card">
+        <h2>Categorias de Interesse</h2>
+        <p class="descricao">Marque os assuntos que você deseja acompanhar:</p>
+
+        <form id="form-categorias">
+          <div id="lista-categorias" class="lista-checkboxes"></div>
+          <button type="submit" class="btn btn-primario btn-bloco">
+            Salvar Preferências
+          </button>
+        </form>
+        <p id="feedback-categorias" class="feedback oculto"></p>
+      </section>
+
+      <!-- Lista de publicações filtradas -->
+      <section class="card">
+        <div class="cabecalho-feed">
+          <h2>Publicações</h2>
+          <button type="button" id="btn-atualizar" class="btn btn-secundario">
+            Atualizar
+          </button>
+        </div>
+        <div id="lista-publicacoes" class="feed-publicacoes"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
