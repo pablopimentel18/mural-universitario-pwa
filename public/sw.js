@@ -8,6 +8,7 @@ self.addEventListener('activate', (event) => {
 
 // Interceptador básico exigido pelos navegadores para habilitar instalação PWA
 self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET' || event.request.url.includes('/api/')) return;
     event.respondWith(fetch(event.request));
 });
 
@@ -23,8 +24,8 @@ self.addEventListener('push', (event) => {
     const titulo = dados.title || 'Novo anúncio no Mural UFSC!';
     const opcoes = {
         body: dados.body || 'Abra o aplicativo para visualizar a publicação completa.',
-        icon: '/icon.svg',
-        badge: '/icon.svg',
+        icon: '/icon-192.png',
+        badge: '/icon-192.png',
         data: { url: '/' }
     };
 
@@ -39,7 +40,6 @@ self.addEventListener('notificationclick', (event) => {
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientes) => {
             for (const cliente of clientes) {
                 if ('focus' in cliente) {
-                    cliente.navigate('/');
                     return cliente.focus();
                 }
             }

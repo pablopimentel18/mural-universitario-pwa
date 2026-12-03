@@ -149,6 +149,7 @@ async function carregarPublicacoes() {
     publicacoes.forEach((pub) => {
         const card = document.createElement('article');
         card.className = 'item-publicacao';
+        card.dataset.categoria = pub.categoria;
 
         const dataFormatada = new Date(pub.data_criacao).toLocaleString('pt-BR', {
             dateStyle: 'short',
@@ -196,39 +197,42 @@ function atualizarStatusPushUI(ativoNoServidor) {
 }
 
 async function ativarNotificacoesPush() {
-    if (!swRegistration) {
+    try{
         swRegistration = await navigator.serviceWorker.ready;
-    }
 
-    const permissao = await Notification.requestPermission();
-    if (permissao !== 'granted') {
-        atualizarStatusPushUI(false);
-        return;
-    }
-
-    // Reaproveita inscrição existente ou cria uma nova com a chave pública VAPID
-    let subscription = await swRegistration.pushManager.getSubscription();
-    if (!subscription) {
-        subscription = await swRegistration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(vapidPublicKey)
-        });
-    }
-
-    const resp = await fetch(
-        `/api/estudantes/${encodeURIComponent(identificadorAtual)}/subscription`,
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ subscription })
+        const permissao = await Notification.requestPermission();
+        if (permissao !== 'granted') {
+            atualizarStatusPushUI(false);
+            return;
         }
-    );
 
-    if (resp.ok) {
-        atualizarStatusPushUI(true);
-        alert('Notificações Push ativadas com sucesso!');
-    } else {
-        alert('Erro ao registrar assinatura de notificação no servidor.');
+        // Reaproveita inscrição existente ou cria uma nova com a chave pública VAPID
+        let subscription = await swRegistration.pushManager.getSubscription();
+        if (!subscription) {
+            subscription = await swRegistration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(vapidPublicKey)
+            });
+        }
+
+        const resp = await fetch(
+            `/api/estudantes/${encodeURIComponent(identificadorAtual)}/subscription`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subscription })
+            }
+        );
+
+        if (resp.ok) {
+            atualizarStatusPushUI(true);
+            alert('Notificações Push ativadas com sucesso!');
+        } else {
+            alert('Erro ao registrar assinatura de notificação no servidor.');
+        }
+    } catch (err) {
+        console.error('Erro ao ativar Push:', err);
+        alert('Não foi possível ativar as notificações: ' + err.message);
     }
 }
 
@@ -252,6 +256,12 @@ btnSair.addEventListener('click', () => {
     feedbackCategorias.classList.add('oculto');
     areaEstudante.classList.add('oculto');
     secaoIdentificacao.classList.remove('oculto');
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && identificadorAtual) {
+        carregarPublicacoes();
+    }
 });
 
 inicializar();

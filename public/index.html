@@ -2,56 +2,88 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#004a8f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Mural Universitário UFSC</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="topo">
-    <h1>Mural UFSC</h1>
-    <p>Avisos e oportunidades da universidade</p>
+    <div class="topo-conteudo">
+      <div class="marca-icone" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+      <div class="topo-texto">
+        <h1>Mural UFSC</h1>
+        <p>Avisos e oportunidades do campus</p>
+      </div>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Tela 1: Identificação simples do estudante -->
-    <section id="secao-identificacao" class="card">
-      <h2>Identificação do Estudante</h2>
+    <section id="secao-identificacao" class="card card-login">
+      <div class="login-icone" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <h2>Acesse seu mural</h2>
       <p class="descricao">
-        Informe seu identificador (nome ou matrícula) para acessar suas categorias e avisos.
+        Informe seu nome ou matrícula para escolher seus interesses e receber avisos em tempo real.
       </p>
       <form id="form-identificacao" class="form-empilhado">
-        <input
-          type="text"
-          id="input-identificador"
-          placeholder="Ex: pablo ou 20231045"
-          required
-          autocomplete="username"
-        />
-        <button type="submit" class="btn btn-primario">Acessar Mural</button>
+        <div class="campo-grupo">
+          <label for="input-identificador" class="campo-label">Identificador</label>
+          <input
+            type="text"
+            id="input-identificador"
+            placeholder="Ex: João da Silva ou 123456"
+            required
+            autocomplete="username"
+          />
+        </div>
+        <button type="submit" class="btn btn-primario btn-grande">Acessar Mural</button>
       </form>
     </section>
 
-    <!-- Tela 2: Preferências + Publicações (exibida após identificação) -->
     <div id="area-estudante" class="oculto">
-      <!-- Barra do usuário logado -->
       <section class="card barra-usuario">
-        <div>
-          <span class="rotulo-pequeno">Identificado como</span>
-          <strong id="nome-estudante"></strong>
+        <div class="usuario-info">
+          <div class="avatar-usuario" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="rotulo-pequeno">Estudante conectado</span>
+            <strong id="nome-estudante"></strong>
+          </div>
         </div>
-        <button type="button" id="btn-sair" class="btn btn-secundario">Trocar</button>
+        <button type="button" id="btn-sair" class="btn btn-ghost">Trocar</button>
       </section>
 
-      <!-- Ativação das Push Notifications -->
       <section class="card bloco-push">
         <div class="push-header">
+          <div class="push-icone" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
           <div>
-            <h2>Notificações Push</h2>
+            <h2>Alertas no celular</h2>
             <p id="status-push" class="descricao">
-              Ative para receber alertas no celular quando houver novos anúncios.
+              Ative para receber notificações quando surgir um novo anúncio.
             </p>
           </div>
         </div>
@@ -60,10 +92,11 @@
         </button>
       </section>
 
-      <!-- Categorias de interesse -->
       <section class="card">
-        <h2>Categorias de Interesse</h2>
-        <p class="descricao">Marque os assuntos que você deseja acompanhar:</p>
+        <div class="card-cabecalho">
+          <h2>Categorias de interesse</h2>
+          <p class="descricao">Selecione os assuntos que deseja acompanhar:</p>
+        </div>
 
         <form id="form-categorias">
           <div id="lista-categorias" class="lista-checkboxes"></div>
@@ -74,12 +107,20 @@
         <p id="feedback-categorias" class="feedback oculto"></p>
       </section>
 
-      <!-- Lista de publicações filtradas -->
-      <section class="card">
+      <section class="secao-feed">
         <div class="cabecalho-feed">
-          <h2>Publicações</h2>
+          <div>
+            <h2>Publicações recentes</h2>
+            <p class="subtitulo-feed">Filtradas pelas suas categorias</p>
+          </div>
           <button type="button" id="btn-atualizar" class="btn btn-secundario">
-            Atualizar
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span>Atualizar</span>
           </button>
         </div>
         <div id="lista-publicacoes" class="feed-publicacoes"></div>

@@ -3,7 +3,10 @@ const { MongoClient } = require('mongodb');
 let db = null;
 
 async function conectarDB() {
+    //para docker:
     const uri = process.env.MONGO_URI || 'mongodb://mongoadmin:senha@127.0.0.1:27017/?authSource=admin';
+    //para instalado no pc:
+    //const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
     const dbName = process.env.DB_NAME || 'mural_universitario';
 
     const client = new MongoClient(uri);
